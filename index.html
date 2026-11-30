@@ -1,1 +1,69 @@
-hello 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stand With the People of Iran</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f6f8;color:#20242b;margin:0;padding:22px}
+main{max-width:720px;margin:30px auto;background:white;padding:28px;border-radius:16px;box-shadow:0 4px 20px #0001}
+h1{font-size:27px}p{line-height:1.7}button{background:#176b49;color:white;border:0;border-radius:10px;padding:17px 24px;font-size:18px;cursor:pointer;width:100%}
+small{color:#555}.letter{white-space:pre-wrap;background:#f5f6f8;padding:16px;border-radius:10px;margin-top:20px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Stand With the People of Iran</h1>
+<p>Send a prepared message to foreign ministries and news organizations calling for solidarity with the Iranian people.</p>
+<button onclick="sendEmail()">Open prepared email</button>
+<p><small>Your email application will open with the recipients, subject and letter prepared. Please review the message and press Send yourself. Nothing is sent automatically.</small></p>
+<h2>Message preview</h2>
+<div class="letter" id="preview"></div>
+</main>
+<script>
+const recipients = [
+"pisarnica@mvep.hr",
+"kabinet.ministra@mvep.hr",
+"koordinatorimfa@mfa.gov.al",
+"mfa@mfa.rs",
+"press@mfa.rs",
+"gp.mzez@gov.si",
+"kabinet@mfa.gov.me",
+"hina@hina.hr",
+"kontakt@index.hr",
+"jutarnjihr@hanzamedia.hr",
+"vecernji@vecernji.hr",
+"webzg@n1info.com",
+"redakcija@novatv.hr",
+"nacional@nacional.hr",
+"redakcija@novilist.hr"
+];
+const subject = "A Call to Stand with the Iranian People and Confront the Islamic Republic";
+const body = `Dear Sir or Madam,
+
+Recently, news emerged that four Iranian nationals had been expelled from Bosnia and Herzegovina on suspicion of espionage. According to the information reported, three of them were diplomats.
+
+This incident once again demonstrates how the Islamic Republic uses diplomatic status and privileges to pursue activities that may threaten the security of European countries and other nations around the world.
+
+For nearly fifty years, the Iranian people have been struggling against the Islamic Republic. They have paid an enormous price for resisting this regime's criminal policies, the spread of political Islam beyond Iran's borders, including within Europe, and the creation of insecurity and terrorism around the world.
+
+Now that the crimes of this government have become more evident than ever, I hope you will stand alongside the peace-loving and freedom-seeking people of Iran and listen to their voices.
+
+In the view of the majority of Iranians, Prince Reza Pahlavi is the only trustworthy and democratic alternative. Those who lost their lives last year, their surviving families, and millions of Iranians living abroad—who take to the streets in cities around the world, in both cold and hot weather, every week and whenever they can, to amplify the silenced voices of people inside Iran and those who have lost their lives—have still not been heard.
+
+I urge you to recognize this reality and stand with the Iranian people in their pursuit of a transition away from this regime and the achievement of peace in Iran and throughout the world.
+
+We sincerely appreciate and welcome Bosnia and Herzegovina's decision to expel the Islamic Republic's diplomats. We call for the expulsion of the Islamic Republic's ambassadors and the closure of this criminal regime's embassies and diplomatic missions worldwide.
+
+Respectfully,
+
+An Iranian Resident in Croatia
+Amplifying the Voices of the People Inside Iran`;
+document.getElementById("preview").textContent = body;
+function sendEmail(){
+const url="mailto:"+recipients.join(",")+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+window.location.href=url;
+}
+</script>
+</body>
+</html>
